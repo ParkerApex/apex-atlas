@@ -416,7 +416,7 @@ def _add_clinician_schedule(
     patient_ids: list[str] | None,
     created: str,
 ) -> None:
-    """One Schedule (actor: Location, PractitionerRole) and its Slots for a clinician."""
+    """One Schedule (actor: PractitionerRole, Location) and its Slots for a clinician."""
     loc_id = location["id"]
     schedule = build_schedule_resource(
         location_id=loc_id,
