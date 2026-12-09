@@ -39,9 +39,9 @@ def test_one_clinician_per_site_with_role_and_schedule():
     clinician_schedules = [s for s in d.schedules if len(s["actor"]) == 2]
     assert len(clinician_schedules) == 40
     for s in clinician_schedules:
-        # Location first: SMART Scheduling Links clients read actor[0] as the site.
-        assert s["actor"][0]["reference"].startswith("Location/")
-        assert s["actor"][1]["reference"].startswith("PractitionerRole/")
+        # PractitionerRole first, so consumers resolving actor[0] find the clinician.
+        assert s["actor"][0]["reference"].startswith("PractitionerRole/")
+        assert s["actor"][1]["reference"].startswith("Location/")
 
 
 def test_sam_torres_is_a_family_nurse_practitioner_in_denver():

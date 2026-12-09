@@ -136,7 +136,7 @@ bookable appointment slots to consumer scheduling apps.
 | --- | --- | ---: | --- |
 | `bulk-publish-manifest.json` | — | — | The document a server returns from `$bulk-publish`; its `output[]` links the NDJSON below. |
 | `Location.ndjson` | Location | 40 | Clinic sites across 24 states, with `position`, managed by the Organization below. |
-| `Schedule.ndjson` | Schedule | 80 | General Practice: one per clinician (`actor` → Location, then PractitionerRole). Immunization: one per site (`actor` → Location). |
+| `Schedule.ndjson` | Schedule | 80 | General Practice: one per clinician (`actor` → PractitionerRole, then Location). Immunization: one per site (`actor` → Location). |
 | `Slot.ndjson` | Slot | 18,400 | `free`/`busy`, with SMART booking-deep-link, booking-phone, slot-capacity extensions. Deep links open the Parker demo booking portal (`https://demo.parkerapex.com/book/…`). |
 | `Organization.ndjson` | Organization | 1 | Apex Atlas Community Health (US Core). |
 | `Practitioner.ndjson` | Practitioner | 40 | One bookable clinician per site (US Core), including **Sam Torres, NP** (Family Nurse Practitioner, Denver, CO). |

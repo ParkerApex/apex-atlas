@@ -72,8 +72,11 @@ def build_schedule_resource(
                 "text": service_type.display,
             }
         ],
-        # Location first: SMART Scheduling Links clients read actor[0] as the site.
-        "actor": [{"reference": f"Location/{location_id}"}, *({"reference": r} for r in (extra_actor_refs or []))],
+        # A clinician's schedule lists the PractitionerRole first, then the
+        # Location: consumers that resolve the clinician from actor[0] (e.g.
+        # FHIR4DS) get the practitioner, and the role's own location gives the
+        # site. A site's schedule has the Location as its only actor.
+        "actor": [*({"reference": r} for r in (extra_actor_refs or [])), {"reference": f"Location/{location_id}"}],
     }
     if service_category_code is not None:
         resource["serviceCategory"] = [

@@ -3,8 +3,8 @@ Bookable clinicians for SMART Scheduling Links datasets.
 
 When clinicians are enabled, each clinic site gets a primary-care clinician
 with a US Core Practitioner, a US Core PractitionerRole at that site, and their
-own Schedule (``actor`` = the site's Location first, as SMART Scheduling Links
-clients expect, then the PractitionerRole). The sites share one synthetic
+own Schedule (``actor`` = the PractitionerRole first, so consumers that resolve
+the clinician from actor[0] find it, then the site's Location). The sites share one synthetic
 Organization.
 
 NPIs come from ``references/tables/scheduling_npis.csv``: Luhn-valid numbers
