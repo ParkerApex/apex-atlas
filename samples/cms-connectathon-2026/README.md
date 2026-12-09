@@ -137,7 +137,7 @@ bookable appointment slots to consumer scheduling apps.
 | `bulk-publish-manifest.json` | — | — | The document a server returns from `$bulk-publish`; its `output[]` links the NDJSON below. |
 | `Location.ndjson` | Location | 40 | Clinic sites across 24 states, with `position`, managed by the Organization below. |
 | `Schedule.ndjson` | Schedule | 80 | General Practice: one per clinician (`actor` → PractitionerRole, then Location). Immunization: one per site (`actor` → Location). |
-| `Slot.ndjson` | Slot | 18,400 | `free`/`busy`, with SMART booking-deep-link, booking-phone, slot-capacity extensions. Deep links open the Parker demo booking portal (`https://demo.parkerapex.com/book/…`). |
+| `Slot.ndjson` | Slot | 22,390 | `free`/`busy`, with SMART booking-deep-link, booking-phone, slot-capacity extensions. Deep links open the Parker demo booking portal (`https://demo.parkerapex.com/book/…`). |
 | `Organization.ndjson` | Organization | 1 | Apex Atlas Community Health (US Core). |
 | `Practitioner.ndjson` | Practitioner | 40 | One bookable clinician per site (US Core), including **Sam Torres, NP** (Family Nurse Practitioner, Denver, CO). |
 | `PractitionerRole.ndjson` | PractitionerRole | 40 | Clinician at their site: NUCC + SNOMED role, NUCC specialty, telecom, `availableTime` (US Core). |
@@ -152,7 +152,10 @@ which also has the official HL7 validator results (0 errors, 0 warnings).
 **Service types:** General Practice (`124`) and Immunization (`57`) from the
 FHIR `service-type` value set.
 
-**Availability window:** weekdays 2026-11-02 → 2026-11-27. Clinicians: 09:00–16:00
+**Availability window:** weekdays 2026-11-02 → 2026-11-27, except **Sam Torres, NP
+(Denver)**, who is published through 2027-12-31 (4,270 slots) so demos always have
+future times; his extra months were added with `scripts/extend_clinician_slots.py`
+(busy slots there carry no Appointment). Clinicians: 09:00–16:00
 local, 30-minute visits. Immunization: 08:00–17:00 local, hourly. ~20% of slots are
 `busy` (booked); the rest are `free`. Offsets follow each site's real time zone.
 

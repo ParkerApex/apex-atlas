@@ -498,10 +498,12 @@ def _add_narratives(dataset: SchedulingDataset) -> None:
         r.setdefault("text", _div(f"{names.get(r['practitioner']['reference'], 'Clinician')}: {r['specialty'][0]['text']} at {loc.get('name', 'clinic')}"))
     schedules = {}
     for sc in dataset.schedules:
-        loc = locations.get(sc["actor"][0]["reference"], {})
+        refs = [a["reference"] for a in sc["actor"]]
+        loc = locations.get(next((r for r in refs if r.startswith("Location/")), ""), {})
         who = ""
-        if len(sc["actor"]) > 1:
-            role = roles.get(sc["actor"][1]["reference"], {})
+        role_ref = next((r for r in refs if r.startswith("PractitionerRole/")), None)
+        if role_ref:
+            role = roles.get(role_ref, {})
             who = f" with {names.get(role.get('practitioner', {}).get('reference', ''), 'a clinician')}"
         label = f"{sc['serviceType'][0]['text']}{who} at {loc.get('name', 'clinic')}"
         schedules[f"Schedule/{sc['id']}"] = label
