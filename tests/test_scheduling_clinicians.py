@@ -100,3 +100,13 @@ def test_manifest_lists_spec_types_first_and_references_resolve(tmp_path):
         r = json.loads(line)
         refs += [r["practitioner"]["reference"], r["organization"]["reference"], r["location"][0]["reference"]]
     assert refs and all(ref in ids for ref in refs)
+
+
+def test_clinician_schedule_narrative_names_clinician_and_site():
+    d = _dataset()
+    sam = sam_torres()
+    prac = next(p for p in d.practitioners if p["identifier"][0]["value"] == sam.npi)
+    role = next(r for r in d.practitioner_roles if r["practitioner"]["reference"] == f"Practitioner/{prac['id']}")
+    sched = next(s for s in d.schedules if {"reference": f"PractitionerRole/{role['id']}"} in s["actor"])
+    assert "with Sam Torres, NP at Apex Atlas Community Clinic" in sched["text"]["div"]
+    assert "Denver" in sched["text"]["div"]
